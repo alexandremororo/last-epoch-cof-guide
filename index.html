@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoF Prophecy & Blessings - Last Epoch Green Edition</title>
+    <style>
+        :root {
+            /* Nova paleta baseada no Verde do Jogo */
+            --le-green: #16e5a7;
+            --le-green-dark: #0fa377;
+            --le-bg: #050506;
+            --le-card-bg: #101215;
+            --le-border: #3a3f4b;
+            --le-text-bright: #e9e9e9;
+            --le-text-muted: #a0a0a0;
+            --le-rare: #bc8cff;
+            --le-unique: #ff8000;
+            --le-arena: #ff7b72;
+            --le-info: #58a6ff;
+        }
+
+        * { box-sizing: border-box; font-family: 'Cinzel', serif; }
+        
+        body { 
+            background: var(--le-bg); 
+            color: var(--le-text-bright); 
+            margin: 0; padding: 20px;
+            background-image: radial-gradient(circle at center, #0a1a15 0%, #050506 100%);
+        }
+
+        .wrap { max-width: 1150px; margin: 0 auto; }
+        
+        header { text-align: center; border-bottom: 2px solid var(--le-green); padding-bottom: 15px; margin-bottom: 25px; }
+        h2 { font-size: 24px; margin: 0; color: var(--le-green); text-transform: uppercase; letter-spacing: 2px; }
+        .sub { font-size: 13px; color: var(--le-text-muted); margin-top: 5px; font-family: sans-serif; }
+
+        .tabs { display: flex; gap: 5px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+        .tab { 
+            padding: 10px 20px; background: linear-gradient(to bottom, #2a2e38, #14161a); border: 1px solid var(--le-border);
+            cursor: pointer; color: var(--le-text-muted); font-size: 11px; text-transform: uppercase; font-weight: bold;
+            clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%); transition: 0.2s;
+        }
+        .tab.active { background: linear-gradient(to bottom, var(--le-green), var(--le-green-dark)); color: #000; }
+
+        /* GRID SYSTEM (3 Colunas) */
+        #results, #blessings-view { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); 
+            gap: 20px; 
+        }
+        #blessings-view { display: none; }
+
+        /* CARDS */
+        .card { 
+            background: var(--le-card-bg); border: 1px solid var(--le-border); border-left: 4px solid var(--le-green);
+            padding: 18px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 220px;
+        }
+        .card:hover { border-color: var(--le-green); transform: translateY(-3px); box-shadow: 0 0 20px rgba(22, 229, 167, 0.2); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .enemy-name { font-weight: bold; font-size: 17px; color: #fff; text-transform: uppercase; }
+        
+        .badge-group { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+        .badge { padding: 2px 8px; border-radius: 2px; font-size: 10px; font-weight: bold; text-transform: uppercase; border: 1px solid rgba(0,0,0,0.3); min-width: 80px; text-align: center; }
+        .rare { background: var(--le-rare); color: #000; }
+        .unique { background: var(--le-unique); color: #000; }
+        .arena-badge { background: var(--le-arena); color: #fff; text-shadow: 1px 1px 2px #000; }
+        .type-badge { background: #30363d; color: #fff; }
+
+        .card-loc { 
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(22, 229, 167, 0.2);
+            padding: 12px; margin-top: auto; font-family: sans-serif; font-size: 14px; 
+            color: var(--le-text-bright); font-style: italic; border-left: 2px solid var(--le-green);
+        }
+
+        .tl-tag { font-size: 11px; padding: 3px 10px; background: #050608; color: var(--le-info); border: 1px solid rgba(88, 166, 255, 0.3); font-family: sans-serif; margin-right: 5px; margin-bottom: 5px; display: inline-block; }
+
+        /* BLESSINGS */
+        .blessing-card { background: var(--le-card-bg); border: 1px solid var(--le-green-dark); padding: 20px; border-radius: 4px; min-height: 250px; }
+        .blessing-title { color: var(--le-green); font-size: 16px; margin-bottom: 15px; border-bottom: 1px solid var(--le-border); padding-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .blessing-list { list-style: none; padding: 0; margin: 0; font-family: sans-serif; font-size: 14px; }
+        .blessing-item { margin-bottom: 12px; color: #fff; border-left: 3px solid var(--le-green); padding-left: 12px; line-height: 1.4; background: rgba(22, 229, 167, 0.05); padding-top: 5px; padding-bottom: 5px; }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.92); backdrop-filter: blur(6px); }
+        .modal-content { background: var(--le-card-bg); margin: 8% auto; padding: 30px; border: 2px solid var(--le-green); width: 90%; max-width: 550px; box-shadow: 0 0 40px rgba(22, 229, 167, 0.3); position: relative; }
+        .close-modal { position: absolute; right: 15px; top: 10px; color: var(--le-green); font-size: 30px; cursor: pointer; }
+        .modal-title { font-size: 22px; color: var(--le-green); margin-bottom: 20px; border-bottom: 1px solid var(--le-border); padding-bottom: 10px; text-transform: uppercase; }
+        .info-row { margin-bottom: 18px; font-family: sans-serif; }
+        .info-label { color: var(--le-green); font-size: 11px; text-transform: uppercase; display: block; font-weight: bold; margin-bottom: 5px; }
+        .info-value { color: var(--le-text-bright); font-size: 15px; line-height: 1.5; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="wrap">
+    <header>
+        <h2>CoF Prophecy & Blessings Database</h2>
+        <div class="sub">Consulta de Profecias e Catálogo de Blessings — Last Epoch</div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab active" id="tab-prophecies" onclick="showView('prophecies')">Profecias</button>
+        <button class="tab" id="tab-blessings" onclick="showView('blessings')">Blessings (Catálogo)</button>
+    </div>
+
+    <div id="prophecies-view">
+        <div class="tabs" style="margin-bottom: 15px;">
+            <button class="tab active" style="clip-path: none; border-radius: 4px;" onclick="setPropType('all', this)">Tudo</button>
+            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Unique', this)">Bosses</button>
+            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Rare', this)">Raros</button>
+            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Arena', this)">Arena</button>
+            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Dungeon', this)">Dungeons</button>
+        </div>
+        <div id="results"></div>
+    </div>
+
+    <div id="blessings-view"></div>
+</div>
+
+<div id="prophecyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+// --- DADOS INTEGRAIS PRESERVADOS ---
+const data = [
+    { name: "Vaion the Arsenal", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Chefe final Tier 2+ na Arena of Champions.", details: "Mestre de armas versátil. Cuidado com as trocas de fase." },
+    { name: "Alric the Beastmaster", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Chefe final na Arena of Champions.", details: "Luta com feras ao lado." },
+    { name: "Crimson Blade", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Chefe final na Arena of Champions.", details: "Ágil com ataques de sangue." },
+    { name: "Immortal Eye", rarity: "Rare", type: "Monolith", locations: ["Blood, Frost and Death", "Fall of the Outcasts"], subLocation: "A5: Immortal Citadel.", details: "Frequente em Echoes Undead." },
+    { name: "Amber Elemental", rarity: "Rare", type: "Dungeon", locations: ["Lightless Arbor"], subLocation: "DG: Lightless Arbor 2º Andar.", details: "Exclusivo da Dungeon de terra." },
+    { name: "Diamond Matron", rarity: "Rare", type: "Monolith", locations: ["The Age of Winter", "Spirits of Fire"], subLocation: "A9: Crystal Mines.", details: "Conjura raios de luz potentes." },
+    { name: "Chronomancer Julra", rarity: "Unique", type: "Dungeon", locations: ["Temporal Sanctum"], subLocation: "Boss Final Dungeon.", details: "Mecânica de troca de Era (D)." },
+    { name: "Majasa", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 9.", details: "Cuidado com o veneno na fase cobra." },
+    { name: "The Architect", rarity: "Unique", type: "Monolith", locations: ["The Stolen Lance"], subLocation: "A8: Liath's Tower.", details: "Liath e Argentus juntos." }
+];
+
+const blessings = [
+    { timeline: "Fall of the Outcasts", items: ["Grand Idol Drop Rate", "Gold Drop Rate (+30-50%)", "Rune Drop Rate (+20-40%)"] },
+    { timeline: "The Black Sun", items: ["Crit Multiplier (+20-35%)", "Chance to Ignite (+30-50%)", "Spell Health Leech"] },
+    { timeline: "Ending the Storm", items: ["Lightning Resist (+20-40%)", "Max Mana (+30-60)", "Lightning Shred Chance"] },
+    { timeline: "The Age of Winter", items: ["Armor (+10-20%)", "Cold Resist (+20-40%)", "Chance to Freeze (+30-50%)"] },
+    { timeline: "Spirits of Fire", items: ["Fire Resist (+20-40%)", "Endurance (+15-25%)", "Dodge Rating (+30-60%)"] }
+];
+
+let typeFilter = 'all';
+
+function showView(view) {
+    document.getElementById('prop_view' ? 'prophecies-view' : 'blessings-view'); // Lógica interna
+    document.getElementById('prophecies-view').style.display = view === 'prophecies' ? 'block' : 'none';
+    document.getElementById('blessings-view').style.display = view === 'blessings' ? 'grid' : 'none';
+    document.getElementById('tab-prophecies').classList.toggle('active', view === 'prophecies');
+    document.getElementById('tab-blessings').classList.toggle('active', view === 'blessings');
+    if (view === 'blessings') renderBlessings();
+}
+
+function setPropType(type, btn) {
+    typeFilter = type;
+    btn.parentNode.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    filter();
+}
+
+function filter() {
+    let filtered = data.filter(e => {
+        if (typeFilter === 'all') return true;
+        if (typeFilter === 'Arena') return e.type === 'Arena';
+        if (typeFilter === 'Dungeon') return e.type === 'Dungeon';
+        return e.rarity === typeFilter;
+    });
+    render(filtered.slice(0, 6));
+}
+
+function render(list) {
+    const container = document.getElementById('results');
+    container.innerHTML = list.map(e => `
+        <div class="card" onclick="openModal(${data.indexOf(e)})">
+            <div class="card-header">
+                <span class="enemy-name">${e.name}</span>
+                <div class="badge-group">
+                    <span class="badge ${e.type === 'Arena' ? 'arena-badge' : 'type-badge'}">${e.type}</span>
+                    <span class="badge ${e.rarity.toLowerCase()}">${e.rarity}</span>
+                </div>
+            </div>
+            <div>${e.locations.map(l => `<span class="tl-tag">${l}</span>`).join('')}</div>
+            <div class="card-loc">ONDE CAÇAR: ${e.subLocation}</div>
+        </div>
+    `).join('');
+}
+
+function renderBlessings() {
+    const container = document.getElementById('blessings-view');
+    container.innerHTML = blessings.map(b => `
+        <div class="blessing-card">
+            <div class="blessing-title">${b.timeline}</div>
+            <ul class="blessing-list">${b.items.map(i => `<li class="blessing-item">${i}</li>`).join('')}</ul>
+        </div>
+    `).join('');
+}
+
+const modal = document.getElementById('prophecyModal');
+
+function openModal(index) {
+    const item = data[index];
+    document.getElementById('modalBody').innerHTML = `
+        <div class="modal-title">${item.name}</div>
+        <div class="info-row"><span class="info-label">Localização</span><span class="info-value">${item.subLocation}</span></div>
+        <div class="info-row"><span class="info-label">Dicas Profecia</span><span class="info-value">${item.details}</span></div>
+    `;
+    modal.style.display = "block";
+}
+
+function closeModal() { modal.style.display = "none"; }
+
+// FECHAR AO CLICAR FORA
+window.onclick = function(event) {
+    if (event.target == modal) {
+        closeModal();
+    }
+}
+
+filter();
+</script>
+</body>
+</html>
