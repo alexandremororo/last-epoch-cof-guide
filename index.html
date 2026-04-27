@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoF Prophecy & Blessings - Last Epoch Green Edition</title>
+    <title>CoF Prophecy & Blessings - Ultimate Database</title>
     <style>
         :root {
-            /* Nova paleta baseada no Verde do Jogo */
             --le-green: #16e5a7;
             --le-green-dark: #0fa377;
             --le-bg: #050506;
@@ -30,10 +29,14 @@
         }
 
         .wrap { max-width: 1150px; margin: 0 auto; }
-        
         header { text-align: center; border-bottom: 2px solid var(--le-green); padding-bottom: 15px; margin-bottom: 25px; }
         h2 { font-size: 24px; margin: 0; color: var(--le-green); text-transform: uppercase; letter-spacing: 2px; }
         .sub { font-size: 13px; color: var(--le-text-muted); margin-top: 5px; font-family: sans-serif; }
+
+        .search-container { background: rgba(20, 22, 26, 0.8); border: 1px solid var(--le-border); padding: 20px; margin-bottom: 20px; }
+        .search-row { display: flex; gap: 15px; flex-wrap: wrap; }
+        input, select { padding: 12px 15px; border: 1px solid var(--le-border); background: #050608; color: var(--le-text-bright); flex: 1; font-size: 14px; outline: none; font-family: sans-serif; }
+        input:focus { border-color: var(--le-green); }
 
         .tabs { display: flex; gap: 5px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
         .tab { 
@@ -43,15 +46,9 @@
         }
         .tab.active { background: linear-gradient(to bottom, var(--le-green), var(--le-green-dark)); color: #000; }
 
-        /* GRID SYSTEM (3 Colunas) */
-        #results, #blessings-view { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); 
-            gap: 20px; 
-        }
+        #results, #blessings-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
         #blessings-view { display: none; }
 
-        /* CARDS */
         .card { 
             background: var(--le-card-bg); border: 1px solid var(--le-border); border-left: 4px solid var(--le-green);
             padding: 18px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between;
@@ -63,7 +60,7 @@
         .enemy-name { font-weight: bold; font-size: 17px; color: #fff; text-transform: uppercase; }
         
         .badge-group { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-        .badge { padding: 2px 8px; border-radius: 2px; font-size: 10px; font-weight: bold; text-transform: uppercase; border: 1px solid rgba(0,0,0,0.3); min-width: 80px; text-align: center; }
+        .badge { padding: 2px 8px; border-radius: 2px; font-size: 10px; font-weight: bold; text-transform: uppercase; border: 1px solid rgba(0,0,0,0.3); min-width: 85px; text-align: center; }
         .rare { background: var(--le-rare); color: #000; }
         .unique { background: var(--le-unique); color: #000; }
         .arena-badge { background: var(--le-arena); color: #fff; text-shadow: 1px 1px 2px #000; }
@@ -77,20 +74,9 @@
 
         .tl-tag { font-size: 11px; padding: 3px 10px; background: #050608; color: var(--le-info); border: 1px solid rgba(88, 166, 255, 0.3); font-family: sans-serif; margin-right: 5px; margin-bottom: 5px; display: inline-block; }
 
-        /* BLESSINGS */
-        .blessing-card { background: var(--le-card-bg); border: 1px solid var(--le-green-dark); padding: 20px; border-radius: 4px; min-height: 250px; }
-        .blessing-title { color: var(--le-green); font-size: 16px; margin-bottom: 15px; border-bottom: 1px solid var(--le-border); padding-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-        .blessing-list { list-style: none; padding: 0; margin: 0; font-family: sans-serif; font-size: 14px; }
-        .blessing-item { margin-bottom: 12px; color: #fff; border-left: 3px solid var(--le-green); padding-left: 12px; line-height: 1.4; background: rgba(22, 229, 167, 0.05); padding-top: 5px; padding-bottom: 5px; }
-
-        /* MODAL */
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.92); backdrop-filter: blur(6px); }
         .modal-content { background: var(--le-card-bg); margin: 8% auto; padding: 30px; border: 2px solid var(--le-green); width: 90%; max-width: 550px; box-shadow: 0 0 40px rgba(22, 229, 167, 0.3); position: relative; }
         .close-modal { position: absolute; right: 15px; top: 10px; color: var(--le-green); font-size: 30px; cursor: pointer; }
-        .modal-title { font-size: 22px; color: var(--le-green); margin-bottom: 20px; border-bottom: 1px solid var(--le-border); padding-bottom: 10px; text-transform: uppercase; }
-        .info-row { margin-bottom: 18px; font-family: sans-serif; }
-        .info-label { color: var(--le-green); font-size: 11px; text-transform: uppercase; display: block; font-weight: bold; margin-bottom: 5px; }
-        .info-value { color: var(--le-text-bright); font-size: 15px; line-height: 1.5; }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -99,7 +85,7 @@
 <div class="wrap">
     <header>
         <h2>CoF Prophecy & Blessings Database</h2>
-        <div class="sub">Consulta de Profecias e Catálogo de Blessings — Last Epoch</div>
+        <div class="sub">Consulta Consolidada - Banco de Dados Permanente</div>
     </header>
 
     <div class="tabs">
@@ -108,13 +94,34 @@
     </div>
 
     <div id="prophecies-view">
-        <div class="tabs" style="margin-bottom: 15px;">
+        <div class="search-container">
+            <div class="search-row">
+                <input type="text" id="search" placeholder="Busque mob, local ou ato..." oninput="filter()">
+                <select id="tlFilter" onchange="filter()">
+                    <option value="">Todas as Timelines / Regiões</option>
+                    <option>Fall of the Outcasts</option>
+                    <option>The Stolen Lance</option>
+                    <option>The Black Sun</option>
+                    <option>Blood, Frost and Death</option>
+                    <option>Ending the Storm</option>
+                    <option>Fall of the Empire</option>
+                    <option>Reign of Dragons</option>
+                    <option>The Last Ruin</option>
+                    <option>The Age of Winter</option>
+                    <option>Spirits of Fire</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="tabs" style="margin-bottom: 25px;">
             <button class="tab active" style="clip-path: none; border-radius: 4px;" onclick="setPropType('all', this)">Tudo</button>
-            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Unique', this)">Bosses</button>
-            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Rare', this)">Raros</button>
+            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Unique', this)">Unique Bosses</button>
+            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Rare', this)">Rare Elites</button>
             <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Arena', this)">Arena</button>
             <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Dungeon', this)">Dungeons</button>
+            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Campaign', this)">Campaign</button>
         </div>
+
         <div id="results"></div>
     </div>
 
@@ -129,36 +136,42 @@
 </div>
 
 <script>
-// --- DADOS INTEGRAIS PRESERVADOS ---
 const data = [
-    { name: "Vaion the Arsenal", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Chefe final Tier 2+ na Arena of Champions.", details: "Mestre de armas versátil. Cuidado com as trocas de fase." },
-    { name: "Alric the Beastmaster", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Chefe final na Arena of Champions.", details: "Luta com feras ao lado." },
-    { name: "Crimson Blade", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Chefe final na Arena of Champions.", details: "Ágil com ataques de sangue." },
-    { name: "Immortal Eye", rarity: "Rare", type: "Monolith", locations: ["Blood, Frost and Death", "Fall of the Outcasts"], subLocation: "A5: Immortal Citadel.", details: "Frequente em Echoes Undead." },
-    { name: "Amber Elemental", rarity: "Rare", type: "Dungeon", locations: ["Lightless Arbor"], subLocation: "DG: Lightless Arbor 2º Andar.", details: "Exclusivo da Dungeon de terra." },
-    { name: "Diamond Matron", rarity: "Rare", type: "Monolith", locations: ["The Age of Winter", "Spirits of Fire"], subLocation: "A9: Crystal Mines.", details: "Conjura raios de luz potentes." },
-    { name: "Chronomancer Julra", rarity: "Unique", type: "Dungeon", locations: ["Temporal Sanctum"], subLocation: "Boss Final Dungeon.", details: "Mecânica de troca de Era (D)." },
-    { name: "Majasa", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 9.", details: "Cuidado com o veneno na fase cobra." },
-    { name: "The Architect", rarity: "Unique", type: "Monolith", locations: ["The Stolen Lance"], subLocation: "A8: Liath's Tower.", details: "Liath e Argentus juntos." }
-];
+    // --- CAMPAIGN (RESTORED & UPDATED) ---
+    { name: "The Architect", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 7 (Temple of Lagon).", details: "Boss Liath & The Architect." },
+    { name: "Majasa", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 9 (Temple of Majasa).", details: "Boss final da campanha atual." },
+    { name: "Admiral Harton", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 6 (The Dreadnought).", details: "Luta no navio fantasma." },
+    { name: "Lagon", rarity: "Unique", type: "Monolith", locations: ["Ending the Storm", "Campaign"], subLocation: "Ato 8 / Monólito.", details: "Deus da Tempestade." },
 
-const blessings = [
-    { timeline: "Fall of the Outcasts", items: ["Grand Idol Drop Rate", "Gold Drop Rate (+30-50%)", "Rune Drop Rate (+20-40%)"] },
-    { timeline: "The Black Sun", items: ["Crit Multiplier (+20-35%)", "Chance to Ignite (+30-50%)", "Spell Health Leech"] },
-    { timeline: "Ending the Storm", items: ["Lightning Resist (+20-40%)", "Max Mana (+30-60)", "Lightning Shred Chance"] },
-    { timeline: "The Age of Winter", items: ["Armor (+10-20%)", "Cold Resist (+20-40%)", "Chance to Freeze (+30-50%)"] },
-    { timeline: "Spirits of Fire", items: ["Fire Resist (+20-40%)", "Endurance (+15-25%)", "Dodge Rating (+30-60%)"] }
+    // --- ARENA ---
+    { name: "Vaion the Arsenal", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Campeão Tier 2+.", details: "Mestre de armas." },
+    { name: "Alric the Beastmaster", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Campeão da Arena.", details: "Luta com feras." },
+
+    // --- DUNGEONS ---
+    { name: "Amber Elemental", rarity: "Rare", type: "Dungeon", locations: ["Lightless Arbor"], subLocation: "2º Andar da Dungeon.", details: "Elite de terra raro." },
+    { name: "Fire Elemental", rarity: "Rare", type: "Dungeon", locations: ["Soulfire Bastion"], subLocation: "Zonas de Fogo.", details: "Elite de fogo." },
+    { name: "Chronomancer Julra", rarity: "Unique", type: "Dungeon", locations: ["Temporal Sanctum"], subLocation: "Chefe Final.", details: "Dropa lendários." },
+
+    // --- MONOLITHS ---
+    { name: "Argentus", rarity: "Unique", type: "Monolith", locations: ["The Stolen Lance"], subLocation: "Chefe Final.", details: "Boss Sky Thief." },
+    { name: "Winged Fire", rarity: "Rare", type: "Monolith", locations: ["The Stolen Lance"], subLocation: "Osprix Echoes.", details: "Voador raro." },
+    { name: "Rahyeh, The Black Sun", rarity: "Unique", type: "Monolith", locations: ["The Black Sun"], subLocation: "Chefe Final.", details: "Boss do Vazio." },
+    { name: "Void Horror", rarity: "Rare", type: "Monolith", locations: ["The Black Sun"], subLocation: "Void Echoes.", details: "Elite clássica." },
+    { name: "Emperor of Corpses", rarity: "Unique", type: "Monolith", locations: ["Reign of Dragons"], subLocation: "Chefe Final.", details: "Dragão Undead." },
+    { name: "Abomination", rarity: "Unique", type: "Monolith", locations: ["Fall of the Outcasts"], subLocation: "Chefe Final.", details: "Necrótico massivo." },
+    { name: "Harton's Husk", rarity: "Unique", type: "Monolith", locations: ["Fall of the Empire"], subLocation: "Chefe Final.", details: "Undead massivo." },
+    { name: "Immortal Eye", rarity: "Rare", type: "Monolith", locations: ["Fall of the Outcasts", "Blood, Frost and Death"], subLocation: "Ecos Undead.", details: "Muito comum." },
+    { name: "Elder Gaspar", rarity: "Unique", type: "Monolith", locations: ["The Last Ruin"], subLocation: "Chefe Final.", details: "Fogo e Gelo." },
+    { name: "Shaman of Solarum", rarity: "Unique", type: "Monolith", locations: ["Spirits of Fire"], subLocation: "Chefe Final.", details: "Tríade Solar." }
 ];
 
 let typeFilter = 'all';
 
 function showView(view) {
-    document.getElementById('prop_view' ? 'prophecies-view' : 'blessings-view'); // Lógica interna
     document.getElementById('prophecies-view').style.display = view === 'prophecies' ? 'block' : 'none';
     document.getElementById('blessings-view').style.display = view === 'blessings' ? 'grid' : 'none';
     document.getElementById('tab-prophecies').classList.toggle('active', view === 'prophecies');
     document.getElementById('tab-blessings').classList.toggle('active', view === 'blessings');
-    if (view === 'blessings') renderBlessings();
 }
 
 function setPropType(type, btn) {
@@ -169,13 +182,17 @@ function setPropType(type, btn) {
 }
 
 function filter() {
+    const q = document.getElementById('search').value.toLowerCase();
+    const tl = document.getElementById('tlFilter').value;
     let filtered = data.filter(e => {
-        if (typeFilter === 'all') return true;
-        if (typeFilter === 'Arena') return e.type === 'Arena';
-        if (typeFilter === 'Dungeon') return e.type === 'Dungeon';
-        return e.rarity === typeFilter;
+        const matchText = e.name.toLowerCase().includes(q) || e.subLocation.toLowerCase().includes(q);
+        const matchTl = !tl || e.locations.includes(tl);
+        let matchType = (typeFilter === 'all') || (typeFilter === 'Arena' && e.type === 'Arena') || (typeFilter === 'Dungeon' && e.type === 'Dungeon') || (typeFilter === 'Campaign' && e.type === 'Campaign') || (e.rarity === typeFilter);
+        return matchText && matchTl && matchType;
     });
-    render(filtered.slice(0, 6));
+    
+    if (q === "" && tl === "" && typeFilter === "all") render(filtered.slice(0, 6));
+    else render(filtered);
 }
 
 function render(list) {
@@ -189,42 +206,24 @@ function render(list) {
                     <span class="badge ${e.rarity.toLowerCase()}">${e.rarity}</span>
                 </div>
             </div>
-            <div>${e.locations.map(l => `<span class="tl-tag">${l}</span>`).join('')}</div>
-            <div class="card-loc">ONDE CAÇAR: ${e.subLocation}</div>
-        </div>
-    `).join('');
-}
-
-function renderBlessings() {
-    const container = document.getElementById('blessings-view');
-    container.innerHTML = blessings.map(b => `
-        <div class="blessing-card">
-            <div class="blessing-title">${b.timeline}</div>
-            <ul class="blessing-list">${b.items.map(i => `<li class="blessing-item">${i}</li>`).join('')}</ul>
+            <div class="tl-container">${e.locations.map(l => `<span class="tl-tag">${l}</span>`).join('')}</div>
+            <div class="card-loc">LOCALIZAÇÃO: ${e.subLocation}</div>
         </div>
     `).join('');
 }
 
 const modal = document.getElementById('prophecyModal');
-
 function openModal(index) {
     const item = data[index];
     document.getElementById('modalBody').innerHTML = `
         <div class="modal-title">${item.name}</div>
-        <div class="info-row"><span class="info-label">Localização</span><span class="info-value">${item.subLocation}</span></div>
-        <div class="info-row"><span class="info-label">Dicas Profecia</span><span class="info-value">${item.details}</span></div>
+        <p><strong>Onde:</strong> ${item.subLocation}</p>
+        <p><strong>Dicas:</strong> ${item.details}</p>
     `;
     modal.style.display = "block";
 }
-
 function closeModal() { modal.style.display = "none"; }
-
-// FECHAR AO CLICAR FORA
-window.onclick = function(event) {
-    if (event.target == modal) {
-        closeModal();
-    }
-}
+window.onclick = (e) => { if (e.target == modal) closeModal(); }
 
 filter();
 </script>
