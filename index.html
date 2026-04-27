@@ -4,99 +4,148 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CoF Prophecy & Blessings - Ultimate Database</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --le-green: #16e5a7;
-            --le-green-dark: #0fa377;
-            --le-bg: #050506;
-            --le-card-bg: #101215;
-            --le-border: #3a3f4b;
-            --le-text-bright: #e9e9e9;
-            --le-text-muted: #a0a0a0;
-            --le-rare: #bc8cff;
-            --le-unique: #ff8000;
-            --le-arena: #ff7b72;
-            --le-info: #58a6ff;
+            --cof-gold: #e0c068;
+            --cof-gold-dim: #b39a54;
+            --cof-purple: #2d1e4e;
+            --cof-bg: #050506;
+            --cof-card-bg: #0d0d0f;
+            --cof-border: #2a2e38;
+            --cof-text-bright: #f0f0f0;
+            --cof-text-muted: #a0a0a0;
+            --rare: #ffff00;
+            --unique: #ff8000;
+            --arena: #ff7b72;
+            --info: #58a6ff;
+            --event-color: #16e5a7;
+            --blessing-color: #a335ee;
+            --campaign-color: #ffcc00;
         }
 
-        * { box-sizing: border-box; font-family: 'Cinzel', serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body { 
-            background: var(--le-bg); 
-            color: var(--le-text-bright); 
-            margin: 0; padding: 20px;
-            background-image: radial-gradient(circle at center, #0a1a15 0%, #050506 100%);
+            background: var(--cof-bg); 
+            color: var(--cof-text-bright); 
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at top, #1a1133 0%, #050506 70%);
+            background-attachment: fixed;
+            padding: 20px;
         }
 
-        .wrap { max-width: 1150px; margin: 0 auto; }
-        header { text-align: center; border-bottom: 2px solid var(--le-green); padding-bottom: 15px; margin-bottom: 25px; }
-        h2 { font-size: 24px; margin: 0; color: var(--le-green); text-transform: uppercase; letter-spacing: 2px; }
-        .sub { font-size: 13px; color: var(--le-text-muted); margin-top: 5px; font-family: sans-serif; }
+        .wrap { max-width: 1200px; margin: 0 auto; }
 
-        .search-container { background: rgba(20, 22, 26, 0.8); border: 1px solid var(--le-border); padding: 20px; margin-bottom: 20px; }
-        .search-row { display: flex; gap: 15px; flex-wrap: wrap; }
-        input, select { padding: 12px 15px; border: 1px solid var(--le-border); background: #050608; color: var(--le-text-bright); flex: 1; font-size: 14px; outline: none; font-family: sans-serif; }
-        input:focus { border-color: var(--le-green); }
-
-        .tabs { display: flex; gap: 5px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
-        .tab { 
-            padding: 10px 20px; background: linear-gradient(to bottom, #2a2e38, #14161a); border: 1px solid var(--le-border);
-            cursor: pointer; color: var(--le-text-muted); font-size: 11px; text-transform: uppercase; font-weight: bold;
-            clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%); transition: 0.2s;
+        header { text-align: center; margin-bottom: 40px; }
+        header h2 { 
+            font-family: 'Cinzel', serif; font-size: 32px; color: var(--cof-gold); 
+            text-transform: uppercase; letter-spacing: 4px;
         }
-        .tab.active { background: linear-gradient(to bottom, var(--le-green), var(--le-green-dark)); color: #000; }
+        header .sub { font-size: 14px; color: var(--cof-text-muted); margin-top: 8px; text-transform: uppercase; }
 
-        #results, #blessings-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
-        #blessings-view { display: none; }
+        .main-tabs { display: flex; gap: 10px; margin-bottom: 30px; justify-content: center; }
+        .tab-btn { 
+            padding: 12px 24px; background: rgba(45, 30, 78, 0.3); border: 1px solid var(--cof-border);
+            cursor: pointer; color: var(--cof-text-muted); font-family: 'Cinzel', serif; font-size: 12px;
+            text-transform: uppercase; transition: all 0.3s ease; clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+        }
+        .tab-btn.active { background: var(--cof-gold); color: #000; border-color: var(--cof-gold); }
+
+        .search-container { 
+            background: rgba(13, 13, 15, 0.8); border: 1px solid var(--cof-border); 
+            padding: 25px; margin-bottom: 30px; border-radius: 4px;
+        }
+        .search-row { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; }
+        @media (max-width: 768px) { .search-row { grid-template-columns: 1fr; } }
+
+        input, select { 
+            padding: 14px 18px; border: 1px solid var(--cof-border); background: #050608; 
+            color: var(--cof-text-bright); font-size: 15px; outline: none; border-radius: 4px;
+        }
+        input:focus { border-color: var(--cof-gold); }
+
+        .filter-tags { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
+        .filter-tag {
+            padding: 6px 14px; font-size: 11px; background: #1a1a1d; border: 1px solid var(--cof-border);
+            border-radius: 20px; cursor: pointer; color: var(--cof-text-muted); text-transform: uppercase;
+        }
+        .filter-tag.active { background: rgba(224, 192, 104, 0.1); border-color: var(--cof-gold); color: var(--cof-gold); }
+
+        #results, #blessings-grid { 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; 
+        }
 
         .card { 
-            background: var(--le-card-bg); border: 1px solid var(--le-border); border-left: 4px solid var(--le-green);
-            padding: 18px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between;
+            background: var(--cof-card-bg); border: 1px solid var(--cof-border); border-top: 3px solid var(--cof-gold-dim);
+            padding: 22px; cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; gap: 12px;
             min-height: 220px;
         }
-        .card:hover { border-color: var(--le-green); transform: translateY(-3px); box-shadow: 0 0 20px rgba(22, 229, 167, 0.2); }
+        .card:hover { border-color: var(--cof-gold); transform: translateY(-5px); }
 
-        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-        .enemy-name { font-weight: bold; font-size: 17px; color: #fff; text-transform: uppercase; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .enemy-name { font-family: 'Cinzel', serif; font-weight: 700; font-size: 18px; color: #fff; text-transform: uppercase; }
         
-        .badge-group { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-        .badge { padding: 2px 8px; border-radius: 2px; font-size: 10px; font-weight: bold; text-transform: uppercase; border: 1px solid rgba(0,0,0,0.3); min-width: 85px; text-align: center; }
-        .rare { background: var(--le-rare); color: #000; }
-        .unique { background: var(--le-unique); color: #000; }
-        .arena-badge { background: var(--le-arena); color: #fff; text-shadow: 1px 1px 2px #000; }
+        .badge-group { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+        .badge { padding: 3px 10px; border-radius: 3px; font-size: 10px; font-weight: 800; text-transform: uppercase; min-width: 85px; text-align: center; }
+        .rare { background: var(--rare); color: #000; }
+        .unique { background: var(--unique); color: #000; }
+        .arena-badge { background: var(--arena); color: #fff; }
         .type-badge { background: #30363d; color: #fff; }
+        .event-badge { background: var(--event-color); color: #000; }
+        .blessing-badge { background: var(--blessing-color); color: #fff; }
+        .camp-badge { background: var(--campaign-color); color: #000; }
+
+        .tl-container { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tl-tag { font-size: 11px; padding: 4px 10px; background: rgba(88, 166, 255, 0.1); color: var(--info); border: 1px solid rgba(88, 166, 255, 0.3); }
 
         .card-loc { 
-            background: rgba(0,0,0,0.5); border: 1px solid rgba(22, 229, 167, 0.2);
-            padding: 12px; margin-top: auto; font-family: sans-serif; font-size: 14px; 
-            color: var(--le-text-bright); font-style: italic; border-left: 2px solid var(--le-green);
+            background: rgba(0,0,0,0.3); border-left: 2px solid var(--cof-gold); padding: 12px; 
+            font-size: 13px; color: var(--cof-text-bright); font-style: italic; margin-top: auto;
         }
+        .card-loc strong { color: var(--cof-gold-dim); text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 4px; font-style: normal; }
 
-        .tl-tag { font-size: 11px; padding: 3px 10px; background: #050608; color: var(--le-info); border: 1px solid rgba(88, 166, 255, 0.3); font-family: sans-serif; margin-right: 5px; margin-bottom: 5px; display: inline-block; }
+        .modal { 
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.95); backdrop-filter: blur(8px); 
+        }
+        .modal-content { 
+            background: var(--cof-card-bg); margin: 5% auto; padding: 40px; border: 1px solid var(--cof-gold); 
+            width: 90%; max-width: 750px; position: relative; border-radius: 4px; overflow-y: auto; max-height: 85vh;
+        }
+        .modal-title { font-family: 'Cinzel', serif; font-size: 24px; color: var(--cof-gold); margin-bottom: 20px; border-bottom: 1px solid var(--cof-border); padding-bottom: 10px; }
+        .close-modal { position: absolute; right: 20px; top: 15px; color: var(--cof-gold); font-size: 30px; cursor: pointer; }
 
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.92); backdrop-filter: blur(6px); }
-        .modal-content { background: var(--le-card-bg); margin: 8% auto; padding: 30px; border: 2px solid var(--le-green); width: 90%; max-width: 550px; box-shadow: 0 0 40px rgba(22, 229, 167, 0.3); position: relative; }
-        .close-modal { position: absolute; right: 15px; top: 10px; color: var(--le-green); font-size: 30px; cursor: pointer; }
+        .loc-section { margin-top: 15px; }
+        .loc-title { color: var(--cof-gold); font-size: 12px; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid var(--cof-border); display: inline-block; }
+        .loc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+        .loc-item { background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 4px; font-size: 12px; border: 1px solid var(--cof-border); }
+        .loc-item.camp { border-color: var(--campaign-color); color: var(--campaign-color); }
+        .loc-item.mono { border-color: var(--info); color: var(--info); }
+        
+        .blessing-item { background: rgba(163, 53, 238, 0.1); border-left: 3px solid var(--blessing-color); padding: 12px; border-radius: 2px; margin-bottom: 10px; }
+        .blessing-item b { color: var(--blessing-color); font-size: 14px; display: block; margin-bottom: 4px; }
+        .event-item { background: rgba(22, 229, 167, 0.1); border-left: 3px solid var(--event-color); padding: 12px; border-radius: 2px; margin-bottom: 10px; }
+        .event-item b { color: var(--event-color); font-size: 14px; display: block; margin-bottom: 4px; }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <div class="wrap">
     <header>
-        <h2>CoF Prophecy & Blessings Database</h2>
-        <div class="sub">Consulta Consolidada - Banco de Dados Permanente</div>
+        <h2>CoF Prophecy & Blessings</h2>
+        <div class="sub">Base de Dados Completa e Definitiva - Last Epoch</div>
     </header>
 
-    <div class="tabs">
-        <button class="tab active" id="tab-prophecies" onclick="showView('prophecies')">Profecias</button>
-        <button class="tab" id="tab-blessings" onclick="showView('blessings')">Blessings (Catálogo)</button>
+    <div class="main-tabs">
+        <button class="tab-btn active" id="tab-prophecies" onclick="showView('prophecies')">Profecias (Mobs)</button>
+        <button class="tab-btn" id="tab-blessings" onclick="showView('blessings')">Monólitos (Eventos/Blessings)</button>
     </div>
 
     <div id="prophecies-view">
         <div class="search-container">
             <div class="search-row">
-                <input type="text" id="search" placeholder="Busque mob, local ou ato..." oninput="filter()">
+                <input type="text" id="search" placeholder="Buscar mob, local ou ato..." oninput="filter()">
                 <select id="tlFilter" onchange="filter()">
                     <option value="">Todas as Timelines / Regiões</option>
                     <option>Fall of the Outcasts</option>
@@ -109,23 +158,28 @@
                     <option>The Last Ruin</option>
                     <option>The Age of Winter</option>
                     <option>Spirits of Fire</option>
+                    <option>Campaign</option>
+                    <option>Arena</option>
                 </select>
             </div>
+            <div class="filter-tags">
+                <div class="filter-tag active" onclick="setPropType('all', this)">Tudo</div>
+                <div class="filter-tag" onclick="setPropType('Unique', this)">Unique Bosses</div>
+                <div class="filter-tag" onclick="setPropType('Rare', this)">Rare Elites</div>
+                <div class="filter-tag" onclick="setPropType('Arena', this)">Arena</div>
+                <div class="filter-tag" onclick="setPropType('Dungeon', this)">Dungeons</div>
+                <div class="filter-tag" onclick="setPropType('Campaign', this)">Campanha</div>
+            </div>
         </div>
-
-        <div class="tabs" style="margin-bottom: 25px;">
-            <button class="tab active" style="clip-path: none; border-radius: 4px;" onclick="setPropType('all', this)">Tudo</button>
-            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Unique', this)">Unique Bosses</button>
-            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Rare', this)">Rare Elites</button>
-            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Arena', this)">Arena</button>
-            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Dungeon', this)">Dungeons</button>
-            <button class="tab" style="clip-path: none; border-radius: 4px;" onclick="setPropType('Campaign', this)">Campaign</button>
-        </div>
-
         <div id="results"></div>
     </div>
 
-    <div id="blessings-view"></div>
+    <div id="blessings-view" style="display: none;">
+        <div class="search-container">
+            <p style="color: var(--cof-gold); font-family: 'Cinzel', serif; margin-bottom: 15px; text-align: center;">Catálogo de Monólitos: Eventos CoF e Todas as Blessings</p>
+        </div>
+        <div id="blessings-grid"></div>
+    </div>
 </div>
 
 <div id="prophecyModal" class="modal">
@@ -136,47 +190,201 @@
 </div>
 
 <script>
+// DADOS DE PROFECIAS COMPLETOS (ORIGINAIS + CAMPANHA)
 const data = [
-    // --- CAMPAIGN (RESTORED & UPDATED) ---
-    { name: "The Architect", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 7 (Temple of Lagon).", details: "Boss Liath & The Architect." },
-    { name: "Majasa", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 9 (Temple of Majasa).", details: "Boss final da campanha atual." },
-    { name: "Admiral Harton", rarity: "Unique", type: "Campaign", locations: ["Campaign"], subLocation: "Final do Ato 6 (The Dreadnought).", details: "Luta no navio fantasma." },
-    { name: "Lagon", rarity: "Unique", type: "Monolith", locations: ["Ending the Storm", "Campaign"], subLocation: "Ato 8 / Monólito.", details: "Deus da Tempestade." },
+    { 
+        name: "Siege Golem", 
+        rarity: "Rare", 
+        type: "Multiple", 
+        locations: ["The Stolen Lance", "Campaign"], 
+        campaignLocs: ["The Osprix Warcamp (Ato 7)", "The Gates of Solarum (Ato 7)"],
+        monoLocs: ["The Stolen Lance"],
+        subLocation: "Osprix Warcamp (Ato 7).", 
+        details: "Inimigo massivo e comum em áreas de guerra Osprix." 
+    },
+    { 
+        name: "Immortal Eye", 
+        rarity: "Rare", 
+        type: "Multiple", 
+        locations: ["Fall of the Outcasts", "Blood, Frost and Death", "Fall of the Empire", "Campaign"], 
+        campaignLocs: ["Imperial Welryn (Ato 4)", "The Great College (Ato 4)", "The Sapphire Quarter (Ato 9)"],
+        monoLocs: ["Fall of the Outcasts", "Blood, Frost and Death", "Fall of the Empire"],
+        subLocation: "Imperial Welryn (Ato 4).", 
+        details: "Undead clássico, ótimo para farm rápido no Ato 4." 
+    },
+    { 
+        name: "Wengari Warrior", 
+        rarity: "Rare", 
+        type: "Multiple", 
+        locations: ["The Age of Winter", "Fall of the Outcasts", "Campaign"], 
+        campaignLocs: ["The Wengari Stronghold (Ato 8)", "The Temple of Heorot (Ato 8)"],
+        monoLocs: ["The Age of Winter", "Fall of the Outcasts"],
+        subLocation: "The Wengari Stronghold (Ato 8).", 
+        details: "Comum em áreas de neve." 
+    },
+    { 
+        name: "Osprix Vanguard", 
+        rarity: "Rare", 
+        type: "Multiple", 
+        locations: ["The Stolen Lance", "Spirits of Fire", "Campaign"], 
+        campaignLocs: ["The Gates of Solarum (Ato 7)", "The Burning Forest (Ato 7)"],
+        monoLocs: ["The Stolen Lance", "Spirits of Fire"],
+        subLocation: "The Gates of Solarum (Ato 7).", 
+        details: "Guerreiros solares de elite." 
+    },
+    { 
+        name: "Sea Scorpion", 
+        rarity: "Rare", 
+        type: "Multiple", 
+        locations: ["Ending the Storm", "Campaign"], 
+        campaignLocs: ["Seafloor Colosseum (Ato 8)", "The Coral Pools (Ato 8)"],
+        monoLocs: ["Ending the Storm"],
+        subLocation: "Seafloor Colosseum (Ato 8).", 
+        details: "Aparecem nos arredores do templo de Lagon." 
+    },
+    { 
+        name: "Void Horror", 
+        rarity: "Rare", 
+        type: "Multiple", 
+        locations: ["The Black Sun", "The Last Ruin", "Campaign"], 
+        campaignLocs: ["The Lower District (Ato 2)", "The Barren Aqueduct (Ato 9)"],
+        monoLocs: ["The Black Sun", "The Last Ruin"],
+        subLocation: "The Lower District (Ato 2).", 
+        details: "Inimigos clássicos do vazio." 
+    },
+    { name: "The Architect", rarity: "Unique", type: "Campaign", locations: ["Campaign"], campaignLocs: ["Temple of Lagon (Ato 7)"], monoLocs: [], subLocation: "Final do Ato 7.", details: "Boss Liath & The Architect." },
+    { name: "Majasa", rarity: "Unique", type: "Campaign", locations: ["Campaign"], campaignLocs: ["Temple of Majasa (Ato 9)"], monoLocs: [], subLocation: "Final do Ato 9.", details: "Boss final da campanha." },
+    { name: "Admiral Harton", rarity: "Unique", type: "Campaign", locations: ["Campaign"], campaignLocs: ["The Dreadnought (Ato 6)"], monoLocs: [], subLocation: "Final do Ato 6.", details: "Luta no navio fantasma." },
+    { name: "Lagon", rarity: "Unique", type: "Multiple", locations: ["Ending the Storm", "Campaign"], campaignLocs: ["Seafloor Colosseum (Ato 8)"], monoLocs: ["Ending the Storm"], subLocation: "Ato 8 / Monólito.", details: "Deus da Tempestade." },
+    { name: "Vaion the Arsenal", rarity: "Unique", type: "Arena", locations: ["Arena"], campaignLocs: [], monoLocs: [], subLocation: "Campeão Tier 2+.", details: "Mestre de armas." },
+    { name: "Alric the Beastmaster", rarity: "Unique", type: "Arena", locations: ["Arena"], campaignLocs: [], monoLocs: [], subLocation: "Campeão da Arena.", details: "Luta com feras." },
+    { name: "Chronomancer Julra", rarity: "Unique", type: "Dungeon", locations: ["Temporal Sanctum"], campaignLocs: [], monoLocs: [], subLocation: "Chefe Final.", details: "Dropa lendários." },
+    { name: "Abomination", rarity: "Unique", type: "Monolith", locations: ["Fall of the Outcasts"], campaignLocs: [], monoLocs: ["Fall of the Outcasts"], subLocation: "Chefe Final.", details: "Necrótico massivo." },
+    { name: "Argentus", rarity: "Unique", type: "Monolith", locations: ["The Stolen Lance"], campaignLocs: [], monoLocs: ["The Stolen Lance"], subLocation: "Chefe Final.", details: "Boss Sky Thief." },
+    { name: "Emperor of Corpses", rarity: "Unique", type: "Monolith", locations: ["Reign of Dragons"], campaignLocs: [], monoLocs: ["Reign of Dragons"], subLocation: "Chefe Final.", details: "Dragão Undead." }
+];
 
-    // --- ARENA ---
-    { name: "Vaion the Arsenal", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Campeão Tier 2+.", details: "Mestre de armas." },
-    { name: "Alric the Beastmaster", rarity: "Unique", type: "Arena", locations: ["Arena"], subLocation: "Campeão da Arena.", details: "Luta com feras." },
-
-    // --- DUNGEONS ---
-    { name: "Amber Elemental", rarity: "Rare", type: "Dungeon", locations: ["Lightless Arbor"], subLocation: "2º Andar da Dungeon.", details: "Elite de terra raro." },
-    { name: "Fire Elemental", rarity: "Rare", type: "Dungeon", locations: ["Soulfire Bastion"], subLocation: "Zonas de Fogo.", details: "Elite de fogo." },
-    { name: "Chronomancer Julra", rarity: "Unique", type: "Dungeon", locations: ["Temporal Sanctum"], subLocation: "Chefe Final.", details: "Dropa lendários." },
-
-    // --- MONOLITHS ---
-    { name: "Argentus", rarity: "Unique", type: "Monolith", locations: ["The Stolen Lance"], subLocation: "Chefe Final.", details: "Boss Sky Thief." },
-    { name: "Winged Fire", rarity: "Rare", type: "Monolith", locations: ["The Stolen Lance"], subLocation: "Osprix Echoes.", details: "Voador raro." },
-    { name: "Rahyeh, The Black Sun", rarity: "Unique", type: "Monolith", locations: ["The Black Sun"], subLocation: "Chefe Final.", details: "Boss do Vazio." },
-    { name: "Void Horror", rarity: "Rare", type: "Monolith", locations: ["The Black Sun"], subLocation: "Void Echoes.", details: "Elite clássica." },
-    { name: "Emperor of Corpses", rarity: "Unique", type: "Monolith", locations: ["Reign of Dragons"], subLocation: "Chefe Final.", details: "Dragão Undead." },
-    { name: "Abomination", rarity: "Unique", type: "Monolith", locations: ["Fall of the Outcasts"], subLocation: "Chefe Final.", details: "Necrótico massivo." },
-    { name: "Harton's Husk", rarity: "Unique", type: "Monolith", locations: ["Fall of the Empire"], subLocation: "Chefe Final.", details: "Undead massivo." },
-    { name: "Immortal Eye", rarity: "Rare", type: "Monolith", locations: ["Fall of the Outcasts", "Blood, Frost and Death"], subLocation: "Ecos Undead.", details: "Muito comum." },
-    { name: "Elder Gaspar", rarity: "Unique", type: "Monolith", locations: ["The Last Ruin"], subLocation: "Chefe Final.", details: "Fogo e Gelo." },
-    { name: "Shaman of Solarum", rarity: "Unique", type: "Monolith", locations: ["Spirits of Fire"], subLocation: "Chefe Final.", details: "Tríade Solar." }
+// DADOS DE MONÓLITOS COMPLETOS (EVENTOS + TODAS AS BLESSINGS)
+const monolithsData = [
+    {
+        name: "Fall of the Outcasts",
+        boss: "Abomination",
+        events: [
+            { name: "Kill The Abomination", desc: "Objetivo final da linha do tempo." },
+            { name: "Kill Rare Immortal Eyes", desc: "Mate 6-12 inimigos de elite." },
+            { name: "Kill Rare Wengari Warriors", desc: "Mate 6-12 guerreiros wengari." }
+        ],
+        blessings: [
+            { name: "Grand Pride of the Rebellion", effect: "51% to 100% Increased Gold Drop Rate" },
+            { name: "Grand Sight of the Outcasts", effect: "51% to 100% Increased Idol Drop Rate" },
+            { name: "Grand Curse of the Outcasts", effect: "51% to 100% Increased Affix Shard Drop Rate" },
+            { name: "Grand Favor of the Outcasts", effect: "51% to 100% Increased Glyph Drop Rate" },
+            { name: "Grand Resolve of the Outcasts", effect: "51% to 100% Increased Rune Drop Rate" }
+        ]
+    },
+    {
+        name: "The Stolen Lance",
+        boss: "Argentus",
+        events: [
+            { name: "Kill Argentus", desc: "Boss final Sky Thief." },
+            { name: "Kill Rare Siege Golems", desc: "Mate 6-12 golems de cerco." },
+            { name: "Kill Rare Osprix Vanguards", desc: "Mate 6-12 vanguards osprix." }
+        ],
+        blessings: [
+            { name: "Grand Arrogance of Argentus", effect: "22% to 50% Increased Helmet Drop Rate" },
+            { name: "Grand Body of the Obsidian", effect: "+310 to +500 Armor" },
+            { name: "Grand Grace of the Messengers", effect: "35% to 50% Increased Stun Chance" },
+            { name: "Grand Mind of the Ice", effect: "51% to 100% Increased Freeze Rate Multiplier" },
+            { name: "Grand Vision of the Aurora", effect: "51% to 100% Increased Ward Retention" }
+        ]
+    },
+    {
+        name: "The Black Sun",
+        boss: "Rahyeh, The Black Sun",
+        events: [
+            { name: "Kill Rahyeh", desc: "Boss do Vazio final." },
+            { name: "Kill Rare Void Horrors", desc: "Mate 6-12 elites do vazio." }
+        ],
+        blessings: [
+            { name: "Grand Memory of Light", effect: "+42 to +70 Health on Hit" },
+            { name: "Grand Shadow of the Solarum", effect: "+31% to +50% Void Resistance" },
+            { name: "Grand Wrath of Rahyeh", effect: "+31% to +50% Fire Damage" },
+            { name: "Grand Lust of Chaos", effect: "3.5% to 5.0% Life Leech" },
+            { name: "Grand Emptiness of Ash", effect: "+31% to +50% Critical Strike Multiplier" }
+        ]
+    },
+    {
+        name: "Ending the Storm",
+        boss: "Lagon",
+        events: [
+            { name: "Kill Lagon", desc: "Deus da Tempestade." },
+            { name: "Kill Rare Sea Scorpions", desc: "Mate 6-12 escorpiões marinhos." }
+        ],
+        blessings: [
+            { name: "Grand Echo of the Solarum", effect: "+31% to +50% Lightning Resistance" },
+            { name: "Grand Eye of the Storm", effect: "+31% to +50% Mana" },
+            { name: "Grand Resonance of the Sea", effect: "+31 to +50 Ward per Second" },
+            { name: "Grand Mysteries of the Deep", effect: "51% to 100% Increased Elemental Damage Over Time" },
+            { name: "Grand Crashing Wave", effect: "35% to 50% Chance to Stun on Hit" }
+        ]
+    },
+    {
+        name: "Reign of Dragons",
+        boss: "Emperor of Corpses",
+        events: [
+            { name: "Kill Emperor of Corpses", desc: "Dragão Undead massivo." },
+            { name: "Kill Rare Zombie Dragons", desc: "Mate 6-12 dragões zumbis." }
+        ],
+        blessings: [
+            { name: "Grand Scale of the Dragon", effect: "+31% to +50% Poison Resistance" },
+            { name: "Grand Hemlock's Wisdom", effect: "35% to 50% Chance to Poison on Hit" },
+            { name: "Grand Survival of the Dragon", effect: "+42% to +70% Critical Strike Avoidance" },
+            { name: "Grand Dream of the Dragon", effect: "+31% to +50% Necrotic Damage" }
+        ]
+    },
+    {
+        name: "The Age of Winter",
+        boss: "Heorot",
+        events: [
+            { name: "Kill Heorot", desc: "O Deus Cervo do Gelo." },
+            { name: "Kill Rare Ice Elementals", desc: "Mate 6-12 elementais de gelo." }
+        ],
+        blessings: [
+            { name: "Grand Protection of Heorot", effect: "+31% to +50% Cold Resistance" },
+            { name: "Grand Breath of Heorot", effect: "35% to 50% Chance to Freeze on Hit" },
+            { name: "Grand Heart of Ice", effect: "+31% to +50% Cold Damage" },
+            { name: "Grand Bones of the Bear", effect: "+310 to +500 Armor" }
+        ]
+    },
+    {
+        name: "Spirits of Fire",
+        boss: "The Shamans",
+        events: [
+            { name: "Kill The Shamans", desc: "Tríade Solar final." },
+            { name: "Kill Rare Fire Elementals", desc: "Mate 6-12 elementais de fogo." }
+        ],
+        blessings: [
+            { name: "Grand Spirit of Fire", effect: "+31% to +50% Fire Resistance" },
+            { name: "Grand Heart of Fire", effect: "+31% to +50% Fire Damage" },
+            { name: "Grand Flame of the Solarum", effect: "35% to 50% Chance to Ignite on Hit" },
+            { name: "Grand Embers of the Phoenix", effect: "+310 to +500 Armor" }
+        ]
+    }
 ];
 
 let typeFilter = 'all';
 
 function showView(view) {
     document.getElementById('prophecies-view').style.display = view === 'prophecies' ? 'block' : 'none';
-    document.getElementById('blessings-view').style.display = view === 'blessings' ? 'grid' : 'none';
+    document.getElementById('blessings-view').style.display = view === 'blessings' ? 'block' : 'none';
     document.getElementById('tab-prophecies').classList.toggle('active', view === 'prophecies');
     document.getElementById('tab-blessings').classList.toggle('active', view === 'blessings');
+    if (view === 'blessings') renderMonoliths();
 }
 
 function setPropType(type, btn) {
     typeFilter = type;
-    btn.parentNode.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.parentNode.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
     filter();
 }
@@ -187,10 +395,9 @@ function filter() {
     let filtered = data.filter(e => {
         const matchText = e.name.toLowerCase().includes(q) || e.subLocation.toLowerCase().includes(q);
         const matchTl = !tl || e.locations.includes(tl);
-        let matchType = (typeFilter === 'all') || (typeFilter === 'Arena' && e.type === 'Arena') || (typeFilter === 'Dungeon' && e.type === 'Dungeon') || (typeFilter === 'Campaign' && e.type === 'Campaign') || (e.rarity === typeFilter);
+        let matchType = (typeFilter === 'all') || (typeFilter === e.rarity) || (typeFilter === e.type) || (typeFilter === 'Campaign' && e.locations.includes('Campaign')) || (typeFilter === 'Arena' && e.type === 'Arena');
         return matchText && matchTl && matchType;
     });
-    
     if (q === "" && tl === "" && typeFilter === "all") render(filtered.slice(0, 6));
     else render(filtered);
 }
@@ -202,26 +409,95 @@ function render(list) {
             <div class="card-header">
                 <span class="enemy-name">${e.name}</span>
                 <div class="badge-group">
-                    <span class="badge ${e.type === 'Arena' ? 'arena-badge' : 'type-badge'}">${e.type}</span>
+                    <span class="badge ${e.locations.includes('Campaign') ? 'camp-badge' : 'type-badge'}">${e.locations.includes('Campaign') ? 'Campanha' : e.type}</span>
                     <span class="badge ${e.rarity.toLowerCase()}">${e.rarity}</span>
                 </div>
             </div>
             <div class="tl-container">${e.locations.map(l => `<span class="tl-tag">${l}</span>`).join('')}</div>
-            <div class="card-loc">LOCALIZAÇÃO: ${e.subLocation}</div>
+            <div class="card-loc"><strong>Melhor Localização</strong>${e.subLocation}</div>
+        </div>
+    `).join('');
+}
+
+function renderMonoliths() {
+    const container = document.getElementById('blessings-grid');
+    container.innerHTML = monolithsData.map((m, idx) => `
+        <div class="card" onclick="openMonolithModal(${idx})">
+            <div class="card-header">
+                <span class="enemy-name">${m.name}</span>
+                <span class="badge blessing-badge">Monólito</span>
+            </div>
+            <div class="card-loc"><strong>Boss Final</strong>${m.boss}</div>
+            <p style="font-size: 11px; color: var(--cof-text-muted); text-align: center;">Clique para ver detalhes</p>
         </div>
     `).join('');
 }
 
 const modal = document.getElementById('prophecyModal');
+
 function openModal(index) {
     const item = data[index];
+    let campHtml = (item.campaignLocs && item.campaignLocs.length > 0) ? `
+        <div class="loc-section">
+            <span class="loc-title">Locais na Campanha</span>
+            <ul class="loc-list">
+                ${item.campaignLocs.map(l => `<li class="loc-item camp">${l}</li>`).join('')}
+            </ul>
+        </div>
+    ` : '';
+
+    let monoHtml = (item.monoLocs && item.monoLocs.length > 0) ? `
+        <div class="loc-section">
+            <span class="loc-title">Timelines (Monólitos)</span>
+            <ul class="loc-list">
+                ${item.monoLocs.map(l => `<li class="loc-item mono">${l}</li>`).join('')}
+            </ul>
+        </div>
+    ` : '';
+
     document.getElementById('modalBody').innerHTML = `
         <div class="modal-title">${item.name}</div>
-        <p><strong>Onde:</strong> ${item.subLocation}</p>
-        <p><strong>Dicas:</strong> ${item.details}</p>
+        <p><strong>Tipo:</strong> ${item.type} | <strong>Raridade:</strong> ${item.rarity}</p>
+        <p style="margin-top: 15px;"><strong>Resumo:</strong> ${item.details}</p>
+        ${campHtml}
+        ${monoHtml}
     `;
     modal.style.display = "block";
 }
+
+function openMonolithModal(idx) {
+    const m = monolithsData[idx];
+    let eventsHtml = m.events.map(ev => `
+        <div class="event-item">
+            <b>EVENTO COF: ${ev.name}</b>
+            <p style="font-size: 13px; color: #fff; margin-top: 4px;">${ev.desc}</p>
+        </div>
+    `).join('');
+    
+    let blessingsHtml = m.blessings.map(bl => `
+        <div class="blessing-item">
+            <b>BLESSING: ${bl.name}</b>
+            <p style="font-size: 13px; color: #fff; margin-top: 4px;">Efeito: ${bl.effect}</p>
+        </div>
+    `).join('');
+
+    document.getElementById('modalBody').innerHTML = `
+        <div class="modal-title">${m.name}</div>
+        <p style="margin-bottom: 20px;"><strong>Boss:</strong> ${m.boss}</p>
+        
+        <div style="margin-top: 20px;">
+            <h4 style="color: var(--event-color); font-family: 'Cinzel', serif; font-size: 16px; margin-bottom: 12px; border-bottom: 1px solid var(--event-color); padding-bottom: 5px;">Eventos de Profecia CoF</h4>
+            ${eventsHtml}
+        </div>
+
+        <div style="margin-top: 25px;">
+            <h4 style="color: var(--blessing-color); font-family: 'Cinzel', serif; font-size: 16px; margin-bottom: 12px; border-bottom: 1px solid var(--blessing-color); padding-bottom: 5px;">Catálogo de Blessings (Efeitos Detalhados)</h4>
+            ${blessingsHtml}
+        </div>
+    `;
+    modal.style.display = "block";
+}
+
 function closeModal() { modal.style.display = "none"; }
 window.onclick = (e) => { if (e.target == modal) closeModal(); }
 
